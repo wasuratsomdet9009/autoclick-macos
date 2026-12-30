@@ -1,0 +1,4 @@
+.build/
+dist/
+.claude-notes/
+.DS_Store

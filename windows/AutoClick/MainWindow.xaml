@@ -1,0 +1,73 @@
+<Window x:Class="AutoClick.MainWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AutoClick"
+        Title="AutoClick" Icon="AutoClick.ico" Width="420" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text, Segoe UI, Leelawadee UI" FontSize="14">
+    <StackPanel Margin="24,8,24,24">
+        <TextBlock x:Name="Readout" FontSize="60" FontWeight="SemiBold" HorizontalAlignment="Center"
+                   Typography.NumeralAlignment="Tabular" />
+        <TextBlock x:Name="Caption" HorizontalAlignment="Center" Margin="0,0,0,18"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <local:Segments x:Name="SpeedPicker" Height="42" Titles="ต่ำ|กลาง|สูงสุด|กำหนดเอง" />
+        <StackPanel x:Name="CustomPanel" Margin="4,14,4,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="ครั้ง/วิ" VerticalAlignment="Center" Margin="8,0,0,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <TextBox x:Name="CustomBox" DockPanel.Dock="Right" Width="76" Margin="12,0,0,0" TextAlignment="Right"
+                         AutomationProperties.Name="ครั้งต่อวินาที" />
+                <Slider x:Name="CustomSlider" VerticalAlignment="Center" AutomationProperties.Name="ความเร็วกำหนดเอง" />
+            </DockPanel>
+            <TextBlock x:Name="IntervalText" FontSize="13" Margin="0,6,0,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <Border CornerRadius="16" Margin="0,20,0,20" Padding="16,4" BorderThickness="1"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <StackPanel>
+                <DockPanel Height="50">
+                    <Button x:Name="ShortcutButton" DockPanel.Dock="Right" MinWidth="110" VerticalAlignment="Center"
+                            ToolTip="คลิกเพื่อเปลี่ยนปุ่มลัด กด Esc เพื่อยกเลิก" AutomationProperties.Name="ปุ่มลัด" />
+                    <TextBlock Text="ปุ่มลัด" VerticalAlignment="Center" />
+                </DockPanel>
+                <TextBlock x:Name="ShortcutErrorText" FontSize="13" HorizontalAlignment="Right" Margin="0,0,0,10"
+                           Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                <Separator />
+                <DockPanel Height="50">
+                    <local:Segments x:Name="ButtonPicker" DockPanel.Dock="Right" Height="32" Titles="ซ้าย|ขวา|กลาง" />
+                    <TextBlock Text="ปุ่มเมาส์" VerticalAlignment="Center" />
+                </DockPanel>
+                <Separator />
+                <DockPanel Height="50">
+                    <local:Segments x:Name="DoublePicker" DockPanel.Dock="Right" Height="32" Titles="เดี่ยว|ดับเบิล" />
+                    <TextBlock Text="แบบคลิก" VerticalAlignment="Center" />
+                </DockPanel>
+                <Separator />
+                <DockPanel Height="50">
+                    <local:Segments x:Name="TargetPicker" DockPanel.Dock="Right" Height="32" Titles="ทุกแอป|เฉพาะที่เลือก" />
+                    <TextBlock Text="ใช้กับ" VerticalAlignment="Center" />
+                </DockPanel>
+                <StackPanel x:Name="TargetPanel" Margin="0,0,0,12">
+                    <TextBlock x:Name="NoTargets" FontSize="13" Margin="0,0,0,8" Text="ยังไม่ได้เลือกแอป จึงยังไม่คลิกที่ไหน"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ScrollViewer MaxHeight="136" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="TargetList" />
+                    </ScrollViewer>
+                    <Button x:Name="AddButton" Content="เพิ่มแอป" HorizontalAlignment="Left" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button x:Name="StartButton" Height="48" HorizontalContentAlignment="Stretch"
+                Style="{DynamicResource AccentButtonStyle}">
+            <Grid>
+                <TextBlock x:Name="StartText" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock x:Name="StartShortcut" Opacity="0.8" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            </Grid>
+        </Button>
+        <TextBlock Text="คลิกตรงตำแหน่งเมาส์ และหยุดเองเมื่อสลับไปแอปอื่น" FontSize="13" HorizontalAlignment="Center"
+                   Margin="0,10,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </StackPanel>
+</Window>

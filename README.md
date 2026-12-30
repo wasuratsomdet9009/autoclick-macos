@@ -15,9 +15,17 @@ An auto clicker for macOS with a custom global shortcut and a Liquid Glass inter
 - **หยุดเองเมื่อสลับไปแอปอื่น**
 - **ป้ายแจ้งเตือนบนจอ** เมื่อเริ่มและหยุด เห็นได้แม้เล่นเกมเต็มจอ
 
-## ติดตั้ง
+## ดาวน์โหลด
 
-ต้องใช้ macOS 26 ขึ้นไป และ Xcode 26 ขึ้นไป
+**Mac** (macOS 26 ขึ้นไป ทั้ง Apple silicon และ Intel): [AutoClick-mac.zip](https://github.com/wasuratsomdet9009/autoclick-macos/releases/latest/download/AutoClick-mac.zip)
+
+1. แตกไฟล์ แล้วลาก AutoClick ไปไว้ใน Applications
+2. เปิดแอป macOS จะเตือนว่าไม่รู้จักผู้พัฒนา เพราะแอปนี้ไม่ได้ผ่านการรับรอง (notarize) จาก Apple ถ้าต้องการเปิด ไปที่ System Settings > Privacy & Security แล้วกด **Open Anyway**
+3. เปิดสวิตช์ **AutoClick** ใน System Settings > Privacy & Security > Accessibility แอปจะเปิดตัวเองใหม่เมื่อได้สิทธิ์
+
+## Build เอง
+
+ต้องใช้ Xcode 26 ขึ้นไป
 
 ```bash
 git clone https://github.com/wasuratsomdet9009/autoclick-macos.git
@@ -25,8 +33,6 @@ cd autoclick-macos
 ./build.sh
 cp -R dist/AutoClick.app /Applications/
 ```
-
-เปิดแอป แล้วเปิดสวิตช์ **AutoClick** ใน System Settings > Privacy & Security > Accessibility แอปจะเปิดตัวเองใหม่เมื่อได้สิทธิ์
 
 ถ้าเครื่องไม่มีใบรับรอง Apple Development แอปจะถูกเซ็นแบบ ad-hoc และอาจต้องเปิดสิทธิ์ใหม่ทุกครั้งที่ build
 
